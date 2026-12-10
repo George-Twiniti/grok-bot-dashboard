@@ -2,6 +2,18 @@
 
 All notable changes use four-part semantic versions.
 
+## 0.3.1.0 - 2026-12-10
+
+### Added
+
+- Workflows view with static team map and designed-flow playback (gates, branches, review flags).
+- Hand-written flow catalog at `apps/web/src/workflows/flows.json` with the four agreed worked examples.
+- Pure validation helpers and Vitest coverage for workflow data checks.
+
+### Documentation
+
+- User guide section for browsing designed workflows and updating flow JSON.
+
 ## 0.3.0.4 - 2026-11-16
 
 ### Fixed

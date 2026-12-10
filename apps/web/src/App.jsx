@@ -1,9 +1,20 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Activity, AlertTriangle, Archive, Bot, Check, ChevronRight, CircleDot, ExternalLink, Github, Inbox, Layers3, Plus, Radio, RefreshCw, Search, Settings2, Sparkles, UserRound, X } from 'lucide-react';
+import { Activity, AlertTriangle, Archive, Bot, Check, ChevronRight, CircleDot, ExternalLink, Github, Inbox, Layers3, Network, Plus, Radio, RefreshCw, Search, Settings2, Sparkles, UserRound, X } from 'lucide-react';
+import WorkflowsView from './workflows/WorkflowsView.jsx';
 
 const nav = [
-  ['needs-george', 'Needs George', UserRound], ['inbox', 'Inbox', Inbox], ['live', 'Live', Radio], ['history', 'History', Archive], ['routines', 'Routines', Layers3], ['connections', 'Connections', Settings2]
+  ['needs-george', 'Needs George', UserRound], ['inbox', 'Inbox', Inbox], ['live', 'Live', Radio], ['history', 'History', Archive], ['routines', 'Routines', Layers3], ['workflows', 'Workflows', Network], ['connections', 'Connections', Settings2]
 ];
+
+const viewTitles = {
+  'needs-george': ['Needs George', 'One place for decisions, issue reviews and pull requests.'],
+  inbox: ['What needs attention', 'Review exceptions without following the chat stream.'],
+  live: ['Work in progress', 'Current agent work and the latest reported step.'],
+  history: ['Task history', 'Search completed, failed and cancelled work.'],
+  routines: ['Routine intelligence', 'Understand which agent workflows are reliable and repeatable.'],
+  workflows: ['Designed workflows', 'Team map and step-by-step playback for agreed bot flows.'],
+  connections: ['Connections', 'Configure and test how agents report their work.']
+};
 const statusLabels = { waiting_for_human: 'Needs review', waiting_for_external: 'Waiting', running: 'Running', queued: 'Queued', failed: 'Failed', blocked: 'Blocked', completed: 'Completed', cancelled: 'Cancelled' };
 const attention = new Set(['failed', 'blocked', 'waiting_for_human']);
 
@@ -128,11 +139,12 @@ export default function App() {
 
   return <div className="app-shell">
     <aside className="sidebar"><div className="brand"><div className="brand-mark"><CircleDot /></div><div><strong>Task Observatory</strong><span>Grok Bot operations</span></div></div><nav>{nav.map(([id, label, Icon]) => <button key={id} className={view === id ? 'active' : ''} onClick={() => { setView(id); setSelected(null); }}><Icon size={18} /><span>{label}</span>{id === 'inbox' && inboxCount > 0 && <b>{inboxCount}</b>}{id === 'needs-george' && (needsGeorge.local?.length || 0) > 0 && <b>{needsGeorge.local.length}</b>}{id === 'live' && <i />}</button>)}</nav><div className="sidebar-foot"><div className="agent-status"><span /><div><strong>Agent network</strong><small>{agents.agents.filter(x => !x.quiet).length} active · {agents.agents.filter(x => x.quiet).length} quiet</small></div></div><span className="version">Morning edition · 0.3.0.0</span></div></aside>
-    <main><header><div><span className="eyebrow">OPERATIONS / {view.toUpperCase()}</span><h1>{view === 'needs-george' ? 'Needs George' : view === 'inbox' ? 'What needs attention' : view === 'live' ? 'Work in progress' : view === 'history' ? 'Task history' : view === 'routines' ? 'Routine intelligence' : 'Connections'}</h1><p>{view === 'needs-george' ? 'One place for decisions, issue reviews and pull requests.' : view === 'inbox' ? 'Review exceptions without following the chat stream.' : view === 'live' ? 'Current agent work and the latest reported step.' : view === 'history' ? 'Search completed, failed and cancelled work.' : view === 'routines' ? 'Understand which agent workflows are reliable and repeatable.' : 'Configure and test how agents report their work.'}</p></div><button className="icon-button refresh" onClick={load} title="Refresh"><RefreshCw size={18} /></button></header>
+    <main><header><div><span className="eyebrow">OPERATIONS / {view.toUpperCase()}</span><h1>{viewTitles[view]?.[0] || view}</h1><p>{viewTitles[view]?.[1] || ''}</p></div>{view !== 'workflows' && <button className="icon-button refresh" onClick={load} title="Refresh"><RefreshCw size={18} /></button>}</header>
       {error && <div className="error-banner"><AlertTriangle size={18} />{error}</div>}
       {['inbox','live','history'].includes(view) && <><section className="metrics"><Metric label="Needs review" value={inboxCount} note="unacknowledged exceptions" tone="attention" /><Metric label="Running now" value={summary.counts.running || 0} note="active agent tasks" /><Metric label="Completed today" value={summary.completedToday} note="finished in 24 hours" /><UsageCard usage={usage} /></section><RoutineHealth routines={routines} /><div className="operations-workspace"><AgentStrip agents={agents.agents} selected={agentFilter} onSelect={setAgentFilter} quietHours={agents.quietHours} /><section className="work-panel"><div className="work-toolbar"><div className="search"><Search size={18} /><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search task, routine or summary" /></div><span>{tasks.length} tasks</span></div><div className="task-list">{loading ? <div className="empty"><RefreshCw className="spin" /><p>Loading observatory…</p></div> : tasks.length ? <GroupedTasks tasks={tasks} selected={selected} onSelect={openTask} grouped={!agentFilter} /> : <div className="empty"><Check size={34} /><h3>All clear</h3><p>No tasks match this view.</p></div>}</div></section></div></>}
       {view === 'needs-george' && <NeedsGeorge data={needsGeorge} github={github} onOpen={openTask} />}
       {view === 'routines' && <Routines routines={routines} />}
+      {view === 'workflows' && <WorkflowsView />}
       {view === 'connections' && <Connections connection={connection} onGenerate={generate} generating={generating} />}
     </main>
     {selected && <Detail task={selected} onClose={() => setSelected(null)} onAcknowledge={acknowledge} />}

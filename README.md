@@ -1,6 +1,6 @@
 # Grok Bot Task Observatory
 
-Version: `0.3.0.4` (local MVP)
+Version: `0.3.1.0` (local MVP)
 
 Grok Bot Task Observatory is a review-by-exception dashboard for work performed by Grok Bot and other agents. Agents emit small, authenticated lifecycle events; the app turns those events into a searchable task timeline, current-state views, and aggregate analysis.
 

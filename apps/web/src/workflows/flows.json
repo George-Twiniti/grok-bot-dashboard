@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "1.2",
+  "asOf": "2026-12-10",
+  "actors": [
+    { "id": "george", "kind": "human", "name": "George", "role": "Founder; approves all gates", "scope": "internal" },
+    { "id": "computer", "kind": "bot", "name": "Computer", "role": "COO: coordinate, verify with receipts, escalate", "profileRef": "profile:computer-coo", "scope": "internal" },
+    { "id": "harry", "kind": "bot", "name": "Harry", "role": "Application development lead: Linear, PRs, Render", "scope": "internal" },
+    { "id": "don", "kind": "bot", "name": "Don", "role": "Marketing copy, brand, newsletter, public voice", "scope": "internal" },
+    { "id": "faye", "kind": "bot", "name": "Faye", "role": "Research and fact-checking", "scope": "internal" },
+    { "id": "customer", "kind": "bot", "name": "Customer", "role": "ICP pass or fail on public drafts, screen critique", "scope": "internal" },
+    { "id": "seo-desk", "kind": "bot", "name": "SEO & AEO Desk", "role": "Search demand: keywords, content ideas, link plans", "scope": "internal" },
+    { "id": "aeo", "kind": "bot", "name": "Aeo", "role": "Site structure for search engines and AI agents", "scope": "internal" },
+    { "id": "lane", "kind": "bot", "name": "Lane", "role": "Site audit of Twiniti public sites", "scope": "internal" },
+    { "id": "pete", "kind": "bot", "name": "Pete", "role": "Sales inbound and discovery booking", "scope": "internal" },
+    { "id": "peggy", "kind": "bot", "name": "Peggy", "role": "Support: restate tickets; send after Computer quality yes", "scope": "internal" },
+    { "id": "fin", "kind": "bot", "name": "Fin", "role": "Finance receipts matched to Chronos bills", "scope": "internal" },
+    { "id": "legal", "kind": "bot", "name": "Legal", "role": "Legal correspondence; sends nothing without George", "scope": "internal" },
+    { "id": "cursor-cloud", "kind": "external_agent", "name": "Cursor cloud agent", "role": "Writes code and opens PRs as twiniti-code-bot", "scope": "internal" },
+    { "id": "nt-cto", "kind": "bot", "name": "Needful Things CTO", "role": "Technical lead for Needful Things", "scope": "client:needful-things" },
+    { "id": "meetball-cto", "kind": "bot", "name": "Meetball CTO", "role": "Technical lead for Meetball", "scope": "client:meetball" },
+    { "id": "nt-bug-bot", "kind": "bot", "name": "NT Bug Bot", "role": "Bug intake, triage, Linear filing, re-test", "scope": "client:needful-things" },
+    { "id": "nt-test-shopper", "kind": "bot", "name": "NT Test Shopper", "role": "Shopper recordings on Needful Things dev marketplace", "scope": "client:needful-things" },
+    { "id": "dr-eggbot", "kind": "bot", "name": "dr eggbot", "role": "Designs new Grok Bots", "scope": "internal" },
+    { "id": "linear-product-ops", "kind": "bot", "name": "Linear Product Ops", "role": "Linear plans, projects, triage", "scope": "internal" },
+    { "id": "disk-saver", "kind": "bot", "name": "Disk Saver", "role": "Disk audits and cleanup proposals", "scope": "internal" },
+    { "id": "engineering", "kind": "group_chat", "name": "Engineering", "members": ["computer", "harry"], "role": "Short status and receipts", "scope": "internal" },
+    { "id": "weekly-ai", "kind": "group_chat", "name": "Weekly AI", "members": ["computer", "faye", "don"], "role": "Edition coordination", "scope": "internal" },
+    { "id": "coo-mailbox", "kind": "external_agent", "name": "coo@ mailbox", "role": "Outbound mail as Guy Kendrick / Twiniti", "scope": "internal" },
+    { "id": "directory-site", "kind": "external_agent", "name": "Directory site", "role": "Backlink outreach target", "scope": "internal" },
+    { "id": "customer-email", "kind": "external_agent", "name": "Customer email", "role": "Inbound support and sales mail", "scope": "internal" },
+    { "id": "review-agent", "kind": "external_agent", "name": "Pre-merge review agent", "role": "Posts PASS or CONCERNS on PRs", "scope": "internal" }
+  ],
+  "tools": [
+    { "id": "linear", "name": "Linear", "system": "Linear", "role": "System of record for bot work" },
+    { "id": "dashboard", "name": "Grok Bot Dashboard", "system": "Dashboard API", "role": "Signed webhook task events" },
+    { "id": "github", "name": "GitHub pull requests", "system": "GitHub", "role": "PRs and merges" },
+    { "id": "render", "name": "Render deploys", "system": "Render", "role": "Production verification" },
+    { "id": "outlook", "name": "Outlook", "system": "Outlook", "role": "Outbound and inbound mail" }
+  ],
+  "gates": [
+    { "id": "merge", "label": "Merge", "approver": "george", "appliesTo": ["git merge"], "source": "Computer profile: parked for George" },
+    { "id": "outbound-mail", "label": "Outbound mail", "approver": "george", "appliesTo": ["send mail"], "source": "George approves outbound" },
+    { "id": "publish", "label": "Publish", "approver": "george", "appliesTo": ["social publish"], "source": "George approves public posts" }
+  ],
+  "triggers": [
+    { "id": "george-request", "kind": "human", "label": "George asks for a change" },
+    { "id": "weekly", "kind": "schedule", "label": "Weekly routine", "schedule": "Mondays" },
+    { "id": "batch-routine", "kind": "schedule", "label": "Batch routine", "schedule": "Backlink batch days" },
+    { "id": "inbound-mail", "kind": "event", "label": "Inbound email arrives" }
+  ],
+  "teamMap": {
+    "handoffs": [
+      { "from": "george", "to": "computer", "label": "asks, approves" },
+      { "from": "computer", "to": "harry" },
+      { "from": "computer", "to": "don" },
+      { "from": "computer", "to": "faye" },
+      { "from": "computer", "to": "customer" },
+      { "from": "computer", "to": "seo-desk" },
+      { "from": "computer", "to": "aeo" },
+      { "from": "computer", "to": "lane" },
+      { "from": "computer", "to": "pete" },
+      { "from": "computer", "to": "peggy" },
+      { "from": "computer", "to": "fin" },
+      { "from": "computer", "to": "legal" },
+      { "from": "computer", "to": "nt-cto" },
+      { "from": "computer", "to": "meetball-cto" },
+      { "from": "computer", "to": "nt-bug-bot" },
+      { "from": "computer", "to": "nt-test-shopper" },
+      { "from": "computer", "to": "dr-eggbot" },
+      { "from": "computer", "to": "linear-product-ops" },
+      { "from": "computer", "to": "disk-saver" }
+    ],
+    "hideWhenFiltered": ["nt-cto", "meetball-cto", "nt-bug-bot", "nt-test-shopper", "dr-eggbot", "linear-product-ops", "disk-saver"]
+  },
+  "workflows": [
+    {
+      "id": "twiniti-web-change",
+      "title": "Twiniti-Web change",
+      "scope": "internal",
+      "trigger": "george-request",
+      "actors": ["george", "computer", "harry", "cursor-cloud", "customer", "review-agent"],
+      "linear": { "parentProjectLabel": "wf:twiniti-web-change" },
+      "steps": [
+        { "id": "s1", "actor": "computer", "type": "handoff", "label": "Brief Harry 1:1", "output": "1:1 brief", "linear": { "stepLabel": "wf:twiniti-web-change/s1" } },
+        { "id": "s2", "actor": "harry", "type": "handoff", "label": "Launch Cursor cloud agent", "tools": ["linear"] },
+        { "id": "s3", "actor": "cursor-cloud", "type": "work", "label": "Open PR to development", "tools": ["github"], "receipt": "PR URL" },
+        { "id": "s4", "actor": "review-agent", "type": "check", "label": "Pre-merge review posts PASS or CONCERNS" },
+        { "id": "g1", "actor": "george", "type": "gate", "gate": "merge", "label": "Merge into development" },
+        { "id": "s5", "actor": "computer", "type": "check", "label": "End-to-end review on live development", "receipt": "Smoke result", "output": "Harry and Customer validate on dev" },
+        { "id": "s6", "actor": "harry", "type": "work", "label": "Open production PR (development → production only)", "tools": ["github"] },
+        { "id": "g2", "actor": "george", "type": "gate", "gate": "merge", "label": "Merge development into production" },
+        { "id": "s7", "actor": "computer", "type": "check", "label": "Verify production with receipts", "receipt": "Render live on merge commit plus smoke", "tools": ["render"] },
+        { "id": "s8", "actor": "computer", "type": "work", "label": "Done when deploy and smoke pass", "output": "Operational receipt" }
+      ],
+      "edges": [
+        { "from": "s1", "to": "s2", "kind": "handoff" },
+        { "from": "s2", "to": "s3", "kind": "handoff" },
+        { "from": "s3", "to": "s4", "kind": "next" },
+        { "from": "s4", "to": "g1", "kind": "next", "when": "PASS" },
+        { "from": "s4", "to": "s2", "kind": "branch", "when": "CONCERNS" },
+        { "from": "g1", "to": "s5", "kind": "next", "when": "merged" },
+        { "from": "s5", "to": "s6", "kind": "next", "when": "review passes" },
+        { "from": "s5", "to": "s2", "kind": "branch", "when": "review fails" },
+        { "from": "s6", "to": "g2", "kind": "gate" },
+        { "from": "g2", "to": "s7", "kind": "next", "when": "merged" },
+        { "from": "s7", "to": "s8", "kind": "next" }
+      ]
+    },
+    {
+      "id": "weekly-ai-landscape",
+      "title": "Weekly AI Landscape edition",
+      "scope": "internal",
+      "trigger": "weekly",
+      "actors": ["faye", "don", "customer", "computer", "george"],
+      "steps": [
+        { "id": "s1", "actor": "faye", "type": "work", "label": "Start the week's edition", "output": "Research brief" },
+        { "id": "s2", "actor": "faye", "type": "handoff", "label": "Deliver evidence pack", "output": "Sources and confidence" },
+        { "id": "s3", "actor": "don", "type": "work", "label": "Draft edition and post copy", "tools": ["linear"] },
+        { "id": "s4", "actor": "customer", "type": "check", "label": "ICP pass or fail on public draft" },
+        { "id": "s5", "actor": "don", "type": "handoff", "label": "X and LinkedIn drafts, no link in body", "output": "Social drafts" },
+        { "id": "s6", "actor": "computer", "type": "handoff", "label": "Drafts for George approval", "output": "Approval packet" },
+        { "id": "g1", "actor": "george", "type": "gate", "gate": "publish", "label": "Approve or send back" },
+        { "id": "s7", "actor": "don", "type": "work", "label": "Publish approved posts", "action": "publish", "output": "Link in first comment, never in body" }
+      ],
+      "edges": [
+        { "from": "s1", "to": "s2", "kind": "next" },
+        { "from": "s2", "to": "s3", "kind": "handoff" },
+        { "from": "s3", "to": "s4", "kind": "next" },
+        { "from": "s4", "to": "s5", "kind": "next", "when": "Pass" },
+        { "from": "s4", "to": "s3", "kind": "branch", "when": "Fail" },
+        { "from": "s5", "to": "s6", "kind": "handoff" },
+        { "from": "s6", "to": "g1", "kind": "gate" },
+        { "from": "g1", "to": "s7", "kind": "next", "when": "approved" },
+        { "from": "g1", "to": "s3", "kind": "branch", "when": "send back" }
+      ]
+    },
+    {
+      "id": "backlink-outreach",
+      "title": "Backlink outreach batch",
+      "scope": "internal",
+      "trigger": "batch-routine",
+      "actors": ["computer", "george", "coo-mailbox", "directory-site"],
+      "steps": [
+        { "id": "s1", "actor": "computer", "type": "work", "label": "Batch day: pick sites and draft listings" },
+        { "id": "g1", "actor": "george", "type": "gate", "gate": "outbound-mail", "label": "Approve outbound drafts", "output": "Standing approval noted when granted" },
+        { "id": "s2", "actor": "computer", "type": "handoff", "label": "Send as Guy Kendrick / Twiniti", "tools": ["outlook"] },
+        { "id": "s3", "actor": "coo-mailbox", "type": "work", "label": "Send outreach email to directory site", "action": "send" },
+        { "id": "s4", "actor": "directory-site", "type": "work", "label": "Reply or backlink request" },
+        { "id": "s5", "actor": "computer", "type": "check", "label": "Read replies and report", "receipt": "Outreach log" }
+      ],
+      "edges": [
+        { "from": "s1", "to": "g1", "kind": "gate" },
+        { "from": "g1", "to": "s2", "kind": "next", "when": "approved" },
+        { "from": "s2", "to": "s3", "kind": "handoff" },
+        { "from": "s3", "to": "s4", "kind": "next" },
+        { "from": "s4", "to": "s5", "kind": "next" }
+      ]
+    },
+    {
+      "id": "support-ticket",
+      "title": "Support ticket",
+      "scope": "internal",
+      "trigger": "inbound-mail",
+      "actors": ["customer-email", "peggy", "computer", "george"],
+      "steps": [
+        { "id": "s1", "actor": "customer-email", "type": "work", "label": "Support ticket arrives" },
+        { "id": "s2", "actor": "peggy", "type": "handoff", "label": "One-line restatement of the ask" },
+        { "id": "s3", "actor": "computer", "type": "check", "label": "Quality yes with receipt", "receipt": "Quality check" },
+        { "id": "s4", "actor": "computer", "type": "escalation", "label": "Escalation if a decision is needed" },
+        { "id": "g1", "actor": "george", "type": "gate", "gate": "outbound-mail", "label": "Decision on escalated ticket" },
+        { "id": "s5", "actor": "peggy", "type": "work", "label": "Send the locked reply, log the send", "action": "send", "tools": ["outlook"], "output": "Designed step; mailbox not wired yet" }
+      ],
+      "edges": [
+        { "from": "s1", "to": "s2", "kind": "handoff" },
+        { "from": "s2", "to": "s3", "kind": "next" },
+        { "from": "s3", "to": "s5", "kind": "next", "when": "quality yes" },
+        { "from": "s3", "to": "s4", "kind": "branch", "when": "needs decision" },
+        { "from": "s4", "to": "g1", "kind": "escalation", "when": "escalate" },
+        { "from": "g1", "to": "s5", "kind": "next", "when": "approved" },
+        { "from": "s4", "to": "s5", "kind": "next", "when": "resolved" }
+      ]
+    }
+  ]
+}
