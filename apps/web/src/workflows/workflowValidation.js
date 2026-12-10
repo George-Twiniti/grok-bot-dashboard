@@ -1,4 +1,4 @@
-const REVIEW_ACTION = /\b(send|publish|merge)\b/i;
+const REVIEW_ACTIONS = new Set(['send', 'publish', 'merge']);
 
 /** @typedef {{ id: string, issues: string[], reviewFlags: string[] }} WorkflowValidation */
 
@@ -64,7 +64,7 @@ export function validateWorkflowCatalog(catalog) {
 
 function requiresReviewFlag(step) {
   if (step.type === 'gate') return false;
-  return REVIEW_ACTION.test(step.label);
+  return typeof step.action === 'string' && REVIEW_ACTIONS.has(step.action);
 }
 
 /**

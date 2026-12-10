@@ -120,7 +120,7 @@
         { "id": "s5", "actor": "don", "type": "handoff", "label": "X and LinkedIn drafts, no link in body", "output": "Social drafts" },
         { "id": "s6", "actor": "computer", "type": "handoff", "label": "Drafts for George approval", "output": "Approval packet" },
         { "id": "g1", "actor": "george", "type": "gate", "gate": "publish", "label": "Approve or send back" },
-        { "id": "s7", "actor": "don", "type": "work", "label": "Publish approved posts", "output": "Link in first comment, never in body" }
+        { "id": "s7", "actor": "don", "type": "work", "label": "Publish approved posts", "action": "publish", "output": "Link in first comment, never in body" }
       ],
       "edges": [
         { "from": "s1", "to": "s2", "kind": "next" },
@@ -144,7 +144,7 @@
         { "id": "s1", "actor": "computer", "type": "work", "label": "Batch day: pick sites and draft listings" },
         { "id": "g1", "actor": "george", "type": "gate", "gate": "outbound-mail", "label": "Approve outbound drafts", "output": "Standing approval noted when granted" },
         { "id": "s2", "actor": "computer", "type": "handoff", "label": "Send as Guy Kendrick / Twiniti", "tools": ["outlook"] },
-        { "id": "s3", "actor": "coo-mailbox", "type": "work", "label": "Send outreach email to directory site" },
+        { "id": "s3", "actor": "coo-mailbox", "type": "work", "label": "Send outreach email to directory site", "action": "send" },
         { "id": "s4", "actor": "directory-site", "type": "work", "label": "Reply or backlink request" },
         { "id": "s5", "actor": "computer", "type": "check", "label": "Read replies and report", "receipt": "Outreach log" }
       ],
@@ -168,7 +168,7 @@
         { "id": "s3", "actor": "computer", "type": "check", "label": "Quality yes with receipt", "receipt": "Quality check" },
         { "id": "s4", "actor": "computer", "type": "escalation", "label": "Escalation if a decision is needed" },
         { "id": "g1", "actor": "george", "type": "gate", "gate": "outbound-mail", "label": "Decision on escalated ticket" },
-        { "id": "s5", "actor": "peggy", "type": "work", "label": "Send the locked reply, log the send", "tools": ["outlook"], "output": "Designed step; mailbox not wired yet" }
+        { "id": "s5", "actor": "peggy", "type": "work", "label": "Send the locked reply, log the send", "action": "send", "tools": ["outlook"], "output": "Designed step; mailbox not wired yet" }
       ],
       "edges": [
         { "from": "s1", "to": "s2", "kind": "handoff" },

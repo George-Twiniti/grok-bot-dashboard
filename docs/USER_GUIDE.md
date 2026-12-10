@@ -55,7 +55,7 @@ For the local MVP, open **Connections** and choose **Generate test task** to ver
 
 ## Designed workflow catalog
 
-Flow designs live in `apps/web/src/workflows/flows.json`. Edit that file to add or change steps, gates, branches, and actors; the Workflows view reloads the JSON on refresh. Do not commit secrets or customer content in labels. After editing, run `corepack pnpm --filter @observatory/web test` to confirm validation still passes.
+Flow designs live in `apps/web/src/workflows/flows.json`. Edit that file to add or change steps, gates, branches, and actors; the Workflows view reloads the JSON on refresh. Steps may include an optional `action` field (`send`, `publish`, or `merge`) when the step performs that operation; review flags use `action` only, not wording in `label`. Do not commit secrets or customer content in labels. After editing, run `corepack pnpm --filter @observatory/web test` to confirm validation still passes.
 
 ## Routine definitions
 
