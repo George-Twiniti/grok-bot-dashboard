@@ -1,6 +1,6 @@
 # User Guide
 
-Version: `0.3.0.4`
+Version: `0.3.1.0`
 
 The interface uses a light newspaper-style presentation: editorial headlines and section rules establish hierarchy, while operational state remains encoded through labeled stamps and restrained color accents.
 
@@ -12,6 +12,7 @@ For manual startup, copy `apps/api/.env.example` to `apps/api/.env`, set a priva
 
 ## Operations views
 
+- **Workflows** shows the static bot team map (Computer at the center, specialists around it, George above) and step-by-step playback for designed flows. Pick a workflow, step forward and back or press play. Playback pauses at approval gates until you step on; at branches you choose which path to follow. A review badge appears when a send, publish, or merge step can be reached without crossing a gate first (for example the designed support-ticket send step).
 - **Needs George** pins human decisions oldest-first and adds read-only Linear and GitHub queues when configured.
 - The agent strip groups tasks by reporting agent, shows last-seen state, and filters the task list.
 - On desktop, the agent inventory occupies the left 25% of the workspace and tasks occupy the right 75%; smaller screens stack the lists.
@@ -51,6 +52,10 @@ An administrator creates a workspace-scoped webhook credential. The secret is sh
 Rotate credentials by creating the replacement, allowing a short overlap, switching the agent, verifying new-key use, and revoking the old key.
 
 For the local MVP, open **Connections** and choose **Generate test task** to verify that events are persisted and projected into the task views.
+
+## Designed workflow catalog
+
+Flow designs live in `apps/web/src/workflows/flows.json`. Edit that file to add or change steps, gates, branches, and actors; the Workflows view reloads the JSON on refresh. Do not commit secrets or customer content in labels. After editing, run `corepack pnpm --filter @observatory/web test` to confirm validation still passes.
 
 ## Routine definitions
 
