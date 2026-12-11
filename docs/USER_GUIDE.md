@@ -1,6 +1,6 @@
 # User Guide
 
-Version: `0.3.1.0`
+Version: `0.3.1.1`
 
 The interface uses a light newspaper-style presentation: editorial headlines and section rules establish hierarchy, while operational state remains encoded through labeled stamps and restrained color accents.
 
@@ -9,6 +9,8 @@ The interface uses a light newspaper-style presentation: editorial headlines and
 On Windows, double-click `start-dashboard.cmd` in the workspace root. The launcher creates `apps/api/.env` from the template if it is missing, installs dependencies on the first run, and starts the API and web app together. It waits for the web app to respond and then opens `http://localhost:5173` in Google Chrome. Press `Ctrl+C` in the launcher window to stop both servers. If Chrome is not installed or cannot be found, the launcher displays the address to open manually.
 
 For manual startup, copy `apps/api/.env.example` to `apps/api/.env`, set a private webhook secret, run `corepack pnpm install`, then `corepack pnpm dev`. The local SQLite database and `.env` are not committed. Replace the template development webhook secret before exposing the API beyond local development.
+
+When `DASHBOARD_PASSWORD` is set (required in production), the browser shows a sign-in prompt for HTTP Basic auth. Enter any username and the shared password from your environment; the API and dashboard UI use the same gate. Agent webhooks (`POST /api/v1/webhooks/agent-events`) and `GET /api/health` stay open for monitors and signed ingestion.
 
 ## Operations views
 

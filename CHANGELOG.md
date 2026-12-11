@@ -2,6 +2,13 @@
 
 All notable changes use four-part semantic versions.
 
+## 0.3.1.1 - 2026-12-11
+
+### Added
+
+- HTTP Basic shared-password gate (`DASHBOARD_PASSWORD`) for the dashboard UI and API; webhooks and health check remain open.
+- Production API serves the built web app from `apps/web/dist` with SPA fallback for single-host deploys.
+
 ## 0.3.1.0 - 2026-12-10
 
 ### Added
