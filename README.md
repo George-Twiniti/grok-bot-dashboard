@@ -1,6 +1,6 @@
 # Grok Bot Task Observatory
 
-Version: `0.3.1.0` (local MVP)
+Version: `0.3.1.1` (local MVP)
 
 Grok Bot Task Observatory is a review-by-exception dashboard for work performed by Grok Bot and other agents. Agents emit small, authenticated lifecycle events; the app turns those events into a searchable task timeline, current-state views, and aggregate analysis.
 
@@ -55,7 +55,9 @@ corepack pnpm build
 - `apps/api`: Express API, HMAC webhook validation, SQLite journal and task projections.
 - `apps/api/data/observatory.db`: ignored local runtime database.
 
-The API loads secrets and integration settings from `apps/api/.env`. It refuses to start outside development if the original development webhook secret is still configured. Optional `LINEAR_API_KEY` and `GITHUB_TOKEN` values enable read-only Needs George and review-queue panels; without them, the dashboard remains functional and shows setup guidance.
+The API loads secrets and integration settings from `apps/api/.env`. It refuses to start outside development if the original development webhook secret is still configured. In production, set `DASHBOARD_PASSWORD` (at least 12 characters); the API and built UI then require HTTP Basic auth using that shared password (any username). Local development can leave it unset for an open dashboard. Optional `LINEAR_API_KEY` and `GITHUB_TOKEN` values enable read-only Needs George and review-queue panels; without them, the dashboard remains functional and shows setup guidance.
+
+For a single-process deploy (for example Render), run `corepack pnpm build` and start the API with `NODE_ENV=production`; it serves `apps/web/dist` at `/` when present.
 
 ## Current repository state
 

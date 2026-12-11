@@ -1,11 +1,14 @@
 import express from 'express';
 import cors from 'cors';
 import crypto from 'node:crypto';
-import { pathToFileURL } from 'node:url';
+import { existsSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { eventSchema } from './contracts.js';
 import { createStore } from './store.js';
 import { seedStore } from './seed.js';
 import { loadConfig } from './config.js';
+import { createAccessGate } from './accessGate.js';
 import { fetchGitHubReviews, fetchLinearIssues, fetchLinearIssueStates } from './integrations.js';
 
 export function createApp(options = {}) {
@@ -17,6 +20,7 @@ export function createApp(options = {}) {
   if (options.seed !== false && process.env.SEED_DEMO !== 'false') seedStore(store);
   const app = express();
   app.use(cors({ origin: ['http://localhost:5173', 'http://127.0.0.1:5173'] }));
+  app.use(createAccessGate({ password: config.dashboardPassword, nodeEnv: config.nodeEnv }));
 
   app.post('/api/v1/webhooks/agent-events', express.raw({ type: 'application/json', limit: '1mb' }), (req, res) => {
     const rawBody = req.body.toString('utf8');
@@ -37,7 +41,7 @@ export function createApp(options = {}) {
   });
 
   app.use(express.json({ limit: '1mb' }));
-  app.get('/api/health', (_req, res) => res.json({ ok: true, database: 'sqlite', version: '0.3.0.4' }));
+  app.get('/api/health', (_req, res) => res.json({ ok: true, database: 'sqlite', version: '0.3.1.1' }));
   app.get('/api/summary', (_req, res) => res.json(store.summary()));
   app.get('/api/tasks', (req, res) => res.json(store.listTasks({ view: req.query.view, search: req.query.search, status: req.query.status, agentId: req.query.agent_id })));
   app.get('/api/tasks/:taskId', (req, res) => {
@@ -76,6 +80,14 @@ export function createApp(options = {}) {
     store.ingest(event, JSON.stringify(event));
     res.status(201).json(event);
   });
+  const webDist = config.webDistPath || resolve(dirname(fileURLToPath(import.meta.url)), '../../web/dist');
+  if (existsSync(resolve(webDist, 'index.html'))) {
+    app.use(express.static(webDist, { index: 'index.html' }));
+    app.use((req, res, next) => {
+      if (!['GET', 'HEAD'].includes(req.method) || req.path.startsWith('/api/')) return next();
+      return res.sendFile(resolve(webDist, 'index.html'));
+    });
+  }
   return { app, store, config };
 }
 
