@@ -14,7 +14,7 @@ const TEAM_GROUPS = [
   { id: 'content', label: 'Content & research', members: ['don', 'faye', 'customer', 'weekly-ai'] },
   { id: 'gtm', label: 'Go to market', members: ['seo-desk', 'aeo', 'lane', 'pete', 'peggy'] },
   { id: 'ops', label: 'Finance & legal', members: ['fin', 'legal'] },
-  { id: 'clients', label: 'Client bots', members: ['nt-cto', 'meetball-cto', 'nt-bug-bot', 'nt-test-shopper'] },
+  { id: 'clients', label: 'Client bots', members: ['client-a-cto', 'client-b-cto', 'client-a-bug-bot', 'client-a-test-shopper'] },
   { id: 'utils', label: 'Utilities', members: ['dr-eggbot', 'linear-product-ops', 'disk-saver'] }
 ];
 
