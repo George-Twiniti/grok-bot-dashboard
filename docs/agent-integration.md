@@ -47,7 +47,7 @@ Task lifecycle event types used by the Computer sender: `task.queued`, `task.sta
 The API listens on port `4100`. From the Computer box, the only reliable route is Tailscale MagicDNS:
 
 ```text
-http://gbroadbent5.taild942c7.ts.net:4100
+http://<your-dashboard-host>:4100
 ```
 
 The box cannot route to the PC by Tailscale IP. Use the full MagicDNS name.

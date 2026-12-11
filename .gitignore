@@ -28,3 +28,8 @@ build/
 out/
 Thumbs.db
 desktop.ini
+
+# Local-only notes and overrides (never commit)
+docs/local/
+*.local.md
+*.local.json

@@ -4,7 +4,7 @@ Status: provisional until a Git repository and remote are connected.
 
 ## Confirmed on 2026-11-13
 
-- Workspace: `C:\Users\GeorgeBroadbent\Source\Grok Bot Dashboard`
+- Workspace: `<local checkout path>`
 - Git repository: not present.
 - Current branch: none.
 - Remote: none confirmed.

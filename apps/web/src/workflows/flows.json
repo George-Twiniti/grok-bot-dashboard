@@ -16,16 +16,16 @@
     { "id": "fin", "kind": "bot", "name": "Fin", "role": "Finance receipts matched to Chronos bills", "scope": "internal" },
     { "id": "legal", "kind": "bot", "name": "Legal", "role": "Legal correspondence; sends nothing without George", "scope": "internal" },
     { "id": "cursor-cloud", "kind": "external_agent", "name": "Cursor cloud agent", "role": "Writes code and opens PRs as twiniti-code-bot", "scope": "internal" },
-    { "id": "nt-cto", "kind": "bot", "name": "Needful Things CTO", "role": "Technical lead for Needful Things", "scope": "client:needful-things" },
-    { "id": "meetball-cto", "kind": "bot", "name": "Meetball CTO", "role": "Technical lead for Meetball", "scope": "client:meetball" },
-    { "id": "nt-bug-bot", "kind": "bot", "name": "NT Bug Bot", "role": "Bug intake, triage, Linear filing, re-test", "scope": "client:needful-things" },
-    { "id": "nt-test-shopper", "kind": "bot", "name": "NT Test Shopper", "role": "Shopper recordings on Needful Things dev marketplace", "scope": "client:needful-things" },
+    { "id": "client-a-cto", "kind": "bot", "name": "Client A CTO", "role": "Technical lead for Client A", "scope": "client:client-a" },
+    { "id": "client-b-cto", "kind": "bot", "name": "Client B CTO", "role": "Technical lead for Client B", "scope": "client:client-b" },
+    { "id": "client-a-bug-bot", "kind": "bot", "name": "Client A Bug Bot", "role": "Bug intake, triage, Linear filing, re-test", "scope": "client:client-a" },
+    { "id": "client-a-test-shopper", "kind": "bot", "name": "Client A Test Shopper", "role": "Shopper recordings on the Client A dev marketplace", "scope": "client:client-a" },
     { "id": "dr-eggbot", "kind": "bot", "name": "dr eggbot", "role": "Designs new Grok Bots", "scope": "internal" },
     { "id": "linear-product-ops", "kind": "bot", "name": "Linear Product Ops", "role": "Linear plans, projects, triage", "scope": "internal" },
     { "id": "disk-saver", "kind": "bot", "name": "Disk Saver", "role": "Disk audits and cleanup proposals", "scope": "internal" },
     { "id": "engineering", "kind": "group_chat", "name": "Engineering", "members": ["computer", "harry"], "role": "Short status and receipts", "scope": "internal" },
     { "id": "weekly-ai", "kind": "group_chat", "name": "Weekly AI", "members": ["computer", "faye", "don"], "role": "Edition coordination", "scope": "internal" },
-    { "id": "coo-mailbox", "kind": "external_agent", "name": "coo@ mailbox", "role": "Outbound mail as Guy Kendrick / Twiniti", "scope": "internal" },
+    { "id": "coo-mailbox", "kind": "external_agent", "name": "COO mailbox", "role": "Outbound mail from the COO mailbox", "scope": "internal" },
     { "id": "directory-site", "kind": "external_agent", "name": "Directory site", "role": "Backlink outreach target", "scope": "internal" },
     { "id": "customer-email", "kind": "external_agent", "name": "Customer email", "role": "Inbound support and sales mail", "scope": "internal" },
     { "id": "review-agent", "kind": "external_agent", "name": "Pre-merge review agent", "role": "Posts PASS or CONCERNS on PRs", "scope": "internal" }
@@ -62,15 +62,15 @@
       { "from": "computer", "to": "peggy" },
       { "from": "computer", "to": "fin" },
       { "from": "computer", "to": "legal" },
-      { "from": "computer", "to": "nt-cto" },
-      { "from": "computer", "to": "meetball-cto" },
-      { "from": "computer", "to": "nt-bug-bot" },
-      { "from": "computer", "to": "nt-test-shopper" },
+      { "from": "computer", "to": "client-a-cto" },
+      { "from": "computer", "to": "client-b-cto" },
+      { "from": "computer", "to": "client-a-bug-bot" },
+      { "from": "computer", "to": "client-a-test-shopper" },
       { "from": "computer", "to": "dr-eggbot" },
       { "from": "computer", "to": "linear-product-ops" },
       { "from": "computer", "to": "disk-saver" }
     ],
-    "hideWhenFiltered": ["nt-cto", "meetball-cto", "nt-bug-bot", "nt-test-shopper", "dr-eggbot", "linear-product-ops", "disk-saver"]
+    "hideWhenFiltered": ["client-a-cto", "client-b-cto", "client-a-bug-bot", "client-a-test-shopper", "dr-eggbot", "linear-product-ops", "disk-saver"]
   },
   "workflows": [
     {
@@ -143,7 +143,7 @@
       "steps": [
         { "id": "s1", "actor": "computer", "type": "work", "label": "Batch day: pick sites and draft listings" },
         { "id": "g1", "actor": "george", "type": "gate", "gate": "outbound-mail", "label": "Approve outbound drafts", "output": "Standing approval noted when granted" },
-        { "id": "s2", "actor": "computer", "type": "handoff", "label": "Send as Guy Kendrick / Twiniti", "tools": ["outlook"] },
+        { "id": "s2", "actor": "computer", "type": "handoff", "label": "Send from the COO mailbox", "tools": ["outlook"] },
         { "id": "s3", "actor": "coo-mailbox", "type": "work", "label": "Send outreach email to directory site", "action": "send" },
         { "id": "s4", "actor": "directory-site", "type": "work", "label": "Reply or backlink request" },
         { "id": "s5", "actor": "computer", "type": "check", "label": "Read replies and report", "receipt": "Outreach log" }
