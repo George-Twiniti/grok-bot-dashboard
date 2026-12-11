@@ -21,6 +21,8 @@ export function loadConfig(overrides = {}) {
     githubToken: process.env.GITHUB_TOKEN || '',
     githubOrg: process.env.GITHUB_ORG || 'Twiniti-Hub',
     githubReviewLogin: process.env.GITHUB_REVIEW_LOGIN || 'George-Twiniti',
+    dashboardPassword: process.env.DASHBOARD_PASSWORD || '',
+    webDistPath: process.env.WEB_DIST_PATH || '',
     ...overrides
   };
   validateConfig(config);
