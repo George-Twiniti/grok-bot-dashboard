@@ -76,6 +76,8 @@
     {
       "id": "twiniti-web-change",
       "title": "Twiniti-Web change",
+      "department": "Engineering",
+      "description": "Ship a public-site change from brief through PR, review gates, and production verification.",
       "scope": "internal",
       "trigger": "george-request",
       "actors": ["george", "computer", "harry", "cursor-cloud", "customer", "review-agent"],
@@ -109,6 +111,8 @@
     {
       "id": "weekly-ai-landscape",
       "title": "Weekly AI Landscape edition",
+      "department": "Marketing",
+      "description": "Research, draft, ICP review, and publish the weekly edition with George approval on public posts.",
       "scope": "internal",
       "trigger": "weekly",
       "actors": ["faye", "don", "customer", "computer", "george"],
@@ -137,6 +141,9 @@
     {
       "id": "backlink-outreach",
       "title": "Backlink outreach batch",
+      "department": "Marketing",
+      "owner": "SEO desk",
+      "description": "Batch outreach from the COO mailbox after George approves outbound copy.",
       "scope": "internal",
       "trigger": "batch-routine",
       "actors": ["computer", "george", "coo-mailbox", "directory-site"],
@@ -159,6 +166,8 @@
     {
       "id": "support-ticket",
       "title": "Support ticket",
+      "department": "Support",
+      "description": "Restate inbound mail, quality-check with Computer, escalate when needed, then send the locked reply.",
       "scope": "internal",
       "trigger": "inbound-mail",
       "actors": ["customer-email", "peggy", "computer", "george"],

@@ -1,6 +1,6 @@
 # User Guide
 
-Version: `0.3.1.1`
+Version: `0.3.2.0`
 
 The interface uses a light newspaper-style presentation: editorial headlines and section rules establish hierarchy, while operational state remains encoded through labeled stamps and restrained color accents.
 
@@ -14,7 +14,7 @@ When `DASHBOARD_PASSWORD` is set (required in production), the browser shows a s
 
 ## Operations views
 
-- **Workflows** shows the static bot team map (Computer at the center, specialists around it, George above) and step-by-step playback for designed flows. Pick a workflow, step forward and back or press play. Playback pauses at approval gates until you step on; at branches you choose which path to follow. A review badge appears when a send, publish, or merge step can be reached without crossing a gate first (for example the designed support-ticket send step).
+- **Workflows** opens on the **Visualizer**: a left-to-right graph of the designed flow (bots, approval gates, outputs, triggers, and branches) with a department-grouped picker, legend, summary card, and zoom or pan controls. Switch to **Team map** for the static bot org chart (Computer at the center, specialists around it, George above) or **Playback** to step through a flow. Playback pauses at approval gates until you step on; at branches you choose which path to follow. A review badge appears when a send, publish, or merge step can be reached without crossing a gate first (for example the designed support-ticket send step).
 - **Needs George** pins human decisions oldest-first and adds read-only Linear and GitHub queues when configured.
 - The agent strip groups tasks by reporting agent, shows last-seen state, and filters the task list.
 - On desktop, the agent inventory occupies the left 25% of the workspace and tasks occupy the right 75%; smaller screens stack the lists.
