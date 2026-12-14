@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, ChevronLeft, ChevronRight, Pause, Play, Network } from 'lucide-react';
+import { AlertTriangle, ChevronLeft, ChevronRight, Pause, Play, Network, GitBranch } from 'lucide-react';
+import WorkflowVisualizer from './WorkflowVisualizer.jsx';
 import flowCatalog from './flows.json';
 import { outgoingEdges, validateWorkflowCatalog, workflowEntrySteps } from './workflowValidation';
 
@@ -253,7 +254,7 @@ function Playback({ workflowId, reducedMotion }) {
 }
 
 export default function WorkflowsView() {
-  const [mode, setMode] = useState('map');
+  const [mode, setMode] = useState('visualizer');
   const [hidePeripheral, setHidePeripheral] = useState(true);
   const [workflowId, setWorkflowId] = useState(flowCatalog.workflows[0].id);
   const reducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -261,11 +262,14 @@ export default function WorkflowsView() {
   return (
     <div className="wf-view">
       <div className="wf-mode-toggle">
+        <button type="button" className={mode === 'visualizer' ? 'active' : ''} onClick={() => setMode('visualizer')}><GitBranch size={16} /> Visualizer</button>
         <button type="button" className={mode === 'map' ? 'active' : ''} onClick={() => setMode('map')}><Network size={16} /> Team map</button>
         <button type="button" className={mode === 'playback' ? 'active' : ''} onClick={() => setMode('playback')}>Playback</button>
       </div>
 
-      {mode === 'map' ? (
+      {mode === 'visualizer' ? (
+        <WorkflowVisualizer workflowId={workflowId} onWorkflowChange={setWorkflowId} />
+      ) : mode === 'map' ? (
         <>
           <label className="wf-filter">
             <input type="checkbox" checked={hidePeripheral} onChange={(e) => setHidePeripheral(e.target.checked)} />

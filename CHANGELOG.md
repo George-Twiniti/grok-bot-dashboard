@@ -2,6 +2,13 @@
 
 All notable changes use four-part semantic versions.
 
+## 0.3.2.0 - 2026-12-14
+
+### Added
+
+- Workflow visualizer mode: department-grouped picker with bot counts, left-to-right graph from `flows.json`, legend, side card, and zoom or pan controls.
+- `workflowGraph` layout helpers with Vitest coverage for picker grouping and sample graphs.
+
 ## 0.3.1.1 - 2026-12-11
 
 ### Added

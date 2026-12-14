@@ -1,7 +1,7 @@
 {
   "name": "@observatory/web",
   "private": true,
-  "version": "0.3.1.1",
+  "version": "0.3.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,15 +12,14 @@
   "dependencies": {
     "@vitejs/plugin-react": "^5.1.1",
     "lucide-react": "^0.553.0",
-    "vite": "^7.2.2",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "vite": "^7.2.2"
   },
   "devDependencies": {
-    "typescript": "^5.9.3",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
+    "typescript": "^5.9.3",
     "vitest": "^3.2.4"
   }
 }
-
