@@ -7,6 +7,33 @@ const ROW_DY = 108;
 const ORIGIN_X = 48;
 const ORIGIN_Y = 56;
 
+export const VISUALIZER_NODE_LABEL_PX = 12;
+export const VISUALIZER_MIN_ON_SCREEN_LABEL_PX = 12;
+
+/** Smallest scale at which node title text (12px in CSS) stays readable on screen. */
+export function minReadableVisualizerZoom(
+  nodeLabelPx = VISUALIZER_NODE_LABEL_PX,
+  minOnScreenPx = VISUALIZER_MIN_ON_SCREEN_LABEL_PX
+) {
+  return minOnScreenPx / nodeLabelPx;
+}
+
+/** Initial zoom on open: ~1×, never shrink-to-fit wide flows below the readable floor. */
+export function initialVisualizerZoom(graphWidth, viewportContentWidth) {
+  const readable = minReadableVisualizerZoom();
+  if (viewportContentWidth / graphWidth < readable) {
+    return readable;
+  }
+  return 1;
+}
+
+export function initialVisualizerPan(trigger, scale, sidecardReserve, pad = 24) {
+  return {
+    x: sidecardReserve + pad - trigger.x * scale,
+    y: pad - trigger.y * scale
+  };
+}
+
 const DEPARTMENT_ORDER = [
   'Support',
   'Engineering',

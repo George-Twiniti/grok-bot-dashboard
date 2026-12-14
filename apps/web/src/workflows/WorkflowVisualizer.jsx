@@ -14,6 +14,8 @@ import flowCatalog from './flows.json';
 import {
   buildVisualizerGraph,
   groupWorkflowsByDepartment,
+  initialVisualizerPan,
+  initialVisualizerZoom,
   workflowBotCount,
   workflowStepCount
 } from './workflowGraph';
@@ -185,10 +187,14 @@ export default function WorkflowVisualizer({ workflowId, onWorkflowChange }) {
     const el = viewportRef.current;
     if (!el) return;
     const pad = 24;
-    const left = pad + SIDECARD_RESERVE;
-    const fit = Math.min((el.clientWidth - left - pad) / graph.width, (el.clientHeight - pad * 2) / graph.height, 1);
-    setScale(fit);
-    setPan({ x: left, y: pad });
+    const contentWidth = el.clientWidth - SIDECARD_RESERVE - pad * 2;
+    const scale = initialVisualizerZoom(graph.width, contentWidth);
+    const trigger = graph.nodes.find((node) => node.id === 'trigger');
+    const nextPan = trigger
+      ? initialVisualizerPan(trigger, scale, SIDECARD_RESERVE, pad)
+      : { x: SIDECARD_RESERVE + pad, y: pad };
+    setScale(scale);
+    setPan(nextPan);
   }, [workflowId, graph]);
 
   if (!workflow || !graph) return null;

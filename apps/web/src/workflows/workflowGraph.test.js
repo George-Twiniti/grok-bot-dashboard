@@ -3,6 +3,9 @@ import flowCatalog from './flows.json';
 import {
   buildVisualizerGraph,
   groupWorkflowsByDepartment,
+  initialVisualizerPan,
+  initialVisualizerZoom,
+  minReadableVisualizerZoom,
   workflowBotCount
 } from './workflowGraph';
 
@@ -57,6 +60,28 @@ describe('buildVisualizerGraph', () => {
     expect(labels).toContain('PASS');
     expect(labels).toContain('CONCERNS');
     expect(graph.nodes.filter((n) => n.kind === 'human-gate').length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('opens wide flows at readable zoom instead of shrink-to-fit', () => {
+    const readable = minReadableVisualizerZoom();
+    for (const id of ['twiniti-web-change', 'support-ticket', 'weekly-ai-landscape']) {
+      const workflow = flowCatalog.workflows.find((w) => w.id === id);
+      const graph = buildVisualizerGraph(workflow, flowCatalog);
+      const viewportContentWidth = 640;
+      const shrinkToFit = viewportContentWidth / graph.width;
+      const zoom = initialVisualizerZoom(graph.width, viewportContentWidth);
+      if (graph.width > viewportContentWidth) {
+        expect(shrinkToFit).toBeLessThan(readable);
+      }
+      expect(zoom).toBeGreaterThanOrEqual(readable);
+    }
+    const engineering = flowCatalog.workflows.find((w) => w.id === 'twiniti-web-change');
+    const graph = buildVisualizerGraph(engineering, flowCatalog);
+    const trigger = graph.nodes.find((n) => n.id === 'trigger');
+    const scale = initialVisualizerZoom(graph.width, 640);
+    const pan = initialVisualizerPan(trigger, scale, 280, 24);
+    expect(pan.x + trigger.x * scale).toBe(304);
+    expect(pan.y + trigger.y * scale).toBe(24);
   });
 
   it('keeps cyclic workflows compact by ignoring back edges for layout', () => {
